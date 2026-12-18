@@ -129,6 +129,13 @@ nav.wrap{display:flex;align-items:center;justify-content:space-between;height:78
 .tryout-box .tt{font-size:12.5px;font-weight:700;color:var(--scarlet);letter-spacing:0.4px;margin-bottom:8px;}
 .tryout-box .dd{font-size:15.5px;color:var(--ink);font-weight:600;line-height:1.5;}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.status-pill{
+  position:absolute;top:18px;left:18px;z-index:2;
+  background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:0.4px;
+  padding:7px 12px;border-radius:2px;display:flex;align-items:center;gap:8px;
+}
+.status-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--scarlet);animation:pulse 1.8s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
 @media (max-width:860px){
   .poster{grid-template-columns:1fr;}
   .poster-photo{min-height:280px;}
@@ -150,14 +157,41 @@ nav.wrap{display:flex;align-items:center;justify-content:space-between;height:78
 .page-hero h1{font-size:clamp(32px,4.8vw,50px);font-weight:700;line-height:1.08;margin-bottom:14px;}
 .page-hero p{font-size:16.5px;color:#D8D3CC;max-width:580px;margin:0;}
 
+/* ---------- TICKER ---------- */
+.ticker{background:var(--scarlet);color:var(--paper);padding:14px 0;overflow:hidden;margin-top:56px;}
+.ticker-row{display:flex;width:max-content;animation:marquee-left 45s linear infinite;}
+.ticker-row span{font-family:'Anton',sans-serif;font-size:18px;letter-spacing:1px;white-space:nowrap;padding:0 22px;}
+.ticker-row span.sep{padding:0;opacity:0.6;}
+
+/* ---------- SEASON TRACKER ---------- */
+.season-track{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.season-stage{background:var(--paper);padding:34px 30px;}
+.season-stage.is-now{box-shadow:inset 0 4px 0 var(--scarlet);}
+.season-stage .state{display:inline-block;font-size:12px;font-weight:700;letter-spacing:0.4px;padding:4px 10px;border-radius:2px;margin-bottom:18px;}
+.state-done{background:var(--bone);color:var(--muted);}
+.state-now{background:var(--scarlet);color:var(--paper);}
+.state-next{background:#E4EAF7;color:var(--blue-dark);}
+.season-stage h3{font-size:24px;margin-bottom:10px;font-weight:700;}
+.season-stage p{color:var(--muted);font-size:15px;margin:0;}
+@media (max-width:860px){.season-track{grid-template-columns:1fr;}}
+
+.team-photo{margin:0 0 40px;}
+.team-photo img{width:100%;height:auto;border:1px solid var(--line);}
+.team-photo figcaption{font-size:13.5px;color:var(--faint);margin-top:10px;}
+
+/* ---------- OPPONENTS ---------- */
+.opponents{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:40px;}
+.opponents .lbl{font-size:13.5px;font-weight:700;color:var(--faint);margin-right:6px;}
+.opponents .opp-name{font-family:'Anton',sans-serif;font-size:18px;letter-spacing:0.3px;padding:6px 14px;border:2px solid var(--ink);background:var(--paper);}
+
 /* ---------- STATS STRIP ---------- */
-.stats{border-bottom:1px solid var(--line);}
+.stats{border-bottom:1px solid var(--line);padding:0;}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);}
-.stats div{padding:30px 24px;border-right:1px solid var(--line);}
-.stats div:last-child{border-right:none;}
+.stats .wrap > div{padding:30px 24px;border-right:1px solid var(--line);}
+.stats .wrap > div:last-child{border-right:none;}
 .stats .num{font-family:'Anton',sans-serif;font-size:32px;font-weight:700;color:var(--scarlet);}
 .stats .lbl{font-size:13.5px;color:var(--muted);margin-top:4px;}
-@media (max-width:700px){.stats .wrap{grid-template-columns:repeat(2,1fr);}.stats div{border-bottom:1px solid var(--line);}}
+@media (max-width:700px){.stats .wrap{grid-template-columns:repeat(2,1fr);}.stats .wrap > div{border-bottom:1px solid var(--line);}}
 
 /* ---------- SECTION SCAFFOLD ---------- */
 section{padding:96px 0;}
@@ -195,7 +229,7 @@ section{padding:96px 0;}
 .coach-card{border:1px solid var(--line);}
 .coach-photo{aspect-ratio:1/1;}
 .coach-photo img{width:100%;height:100%;object-fit:cover;}
-.coach-photo .init{color:rgba(255,255,255,0.9);font-family:'Anton',sans-serif;font-size:40px;font-weight:700;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.coach-photo .init{color:rgba(255,255,255,0.9);font-family:'Anton',sans-serif;font-size:40px;font-weight:700;position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;}
 .coach-body{padding:20px 22px;}
 .coach-body h4{font-size:18px;margin-bottom:4px;}
 .coach-body .role{font-size:13px;color:var(--scarlet);font-weight:700;letter-spacing:0.3px;margin-bottom:10px;}
@@ -297,6 +331,7 @@ section{padding:96px 0;}
 .gallery-item{position:relative;aspect-ratio:4/3;overflow:hidden;cursor:pointer;border:1px solid var(--line);}
 .gallery-item .ph{width:100%;height:100%;transition:transform .35s ease;}
 .gallery-item:hover .ph{transform:scale(1.05);}
+.gallery-item img.ph{object-fit:cover;display:block;}
 .gallery-item .cap-overlay{
   position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent, rgba(0,0,0,0.75));
   color:#fff;padding:12px 14px;font-size:13px;opacity:0;transition:opacity .25s ease;
