@@ -47,17 +47,25 @@
 
 <section data-reveal>
   <div class="wrap">
-    <div class="placeholder-note"><strong>One template post:</strong> the "Home opener recap" below is a placeholder showing the format. Swap in the real score once the match is played. Everything else on this page is real.</div>
-
     <div class="news-toolbar">
       <button class="filter-btn active" data-filter="all">All</button>
       <button class="filter-btn" data-filter="announcement">Announcements</button>
-      <button class="filter-btn" data-filter="recap">Match Recaps</button>
       <button class="filter-btn" data-filter="feature">Features</button>
       <button class="filter-btn" data-filter="community">Community</button>
     </div>
 
     <div class="news-grid">
+      <div class="news-card" data-category="announcement">
+        <div class="thumb"><img src="images/gallery/fall26-team.jpg" alt="The BU Women's Rugby fall 2026 squad at Nickerson Field" loading="lazy" decoding="async"></div>
+        <div class="body">
+          <div class="cat">Announcement</div>
+          <h3>That's a wrap on fall. Here's what's next.</h3>
+          <div class="date">Dec 2026</div>
+          <p>Fall 15s is in the books. Spring 7s dates drop in January, a new head coach is on the way, and new players are welcome to join for spring.</p>
+          <a href="#post-wrap" class="readmore">Read more &rarr;</a>
+        </div>
+      </div>
+
       <div class="news-card" data-category="feature">
         <div class="thumb" style="aspect-ratio:16/9;overflow:hidden;"><img src="images/eboard/arianna-register-allstar.jpg" alt="Arianna Register" style="width:100%;height:100%;object-fit:cover;object-position:top;" loading="lazy" decoding="async"></div>
         <div class="body">
@@ -113,23 +121,12 @@
         </div>
       </div>
 
-      <div class="news-card" data-category="recap">
-        <div class="thumb"><img src="images/gallery/action-5220.jpg" alt="BU Women's Rugby player running with the ball" loading="lazy" decoding="async"></div>
-        <div class="body">
-          <div class="cat">Match Recap</div>
-          <h3>Home opener recap: Terriers host Boston College</h3>
-          <div class="date">Oct 3, 2026</div>
-          <p>A sample recap template. Swap in the real final score, standout performances, and a next-match preview after the whistle blows.</p>
-          <a href="#post-recap" class="readmore">Read more &rarr;</a>
-        </div>
-      </div>
-
       <div class="news-card" data-category="community">
-        <div class="thumb"><img src="images/gallery/action-6609.jpg" alt="BU Women's Rugby team huddled together" loading="lazy" decoding="async"></div>
+        <div class="thumb"><img src="images/gallery/action-6609.jpg" alt="BU Women's Rugby players crouched together before a scrum" loading="lazy" decoding="async"></div>
         <div class="body">
           <div class="cat">Community</div>
-          <h3>Nearly 40 new members joined the club this fall</h3>
-          <div class="date">Oct 2, 2025</div>
+          <h3>Nearly 40 new members joined the club in fall 2024</h3>
+          <div class="date">Oct 23, 2024</div>
           <p>Featured in BU Today: after Team USA's bronze medal at the 2024 Paris Olympics, interest in the club roughly tripled.</p>
           <a href="#post-growth" class="readmore">Read more &rarr;</a>
         </div>
@@ -142,7 +139,17 @@
   <div class="wrap">
     <div class="posts-list">
 
-      <article class="post" id="post-allstar" style="border-top:none;padding-top:0;">
+      <article class="post" id="post-wrap" style="border-top:none;padding-top:0;">
+        <div class="cat">Announcement</div>
+        <h2>That's a wrap on fall. Here's what's next.</h2>
+        <div class="date">Dec 2026</div>
+        <p>The fall 15s season is in the books: Boston College, UConn, Northeastern, UMass Amherst, UVM, a scrimmage with Tufts, and the Northeastern 15s tournament to close it out. Thank you to everyone who stood in the rain at Nickerson to cheer us on.</p>
+        <p>Spring means 7s. Tournament dates are released in January, and practice times will be posted on the <a href="schedule.html" style="color:var(--scarlet);">schedule page</a> and on <a href="https://www.instagram.com/buwrfc/" target="_blank" rel="noopener" style="color:var(--scarlet);">@buwrfc</a> as soon as they're set.</p>
+        <p>There's also a coaching change: the club will have a new head coach this spring. We'll introduce them here as soon as it's official.</p>
+        <p>If you've been thinking about trying rugby, spring is a great time to start. No experience needed. Email <a href="mailto:buwrfc@bu.edu" style="color:var(--scarlet);">buwrfc@bu.edu</a> and we'll get you to your first practice.</p>
+      </article>
+
+      <article class="post" id="post-allstar">
         <div class="cat">Feature</div>
         <h2>Arianna Register named to the Collegiate Rugby All-Stars</h2>
         <div class="date">2026</div>
@@ -182,18 +189,10 @@
         <p>"You're encouraged to pick up space, and you're encouraged to be loud," Glauser says of the culture on the field. It's become something close to a team motto, on and off the pitch.</p>
       </article>
 
-      <article class="post" id="post-recap">
-        <div class="cat">Match Recap</div>
-        <h2>Home opener recap: Terriers host Boston College</h2>
-        <div class="date">Oct 3, 2026</div>
-        <p>This is a placeholder recap showing how match reports read on this site: final score, standout performers, and a look ahead to the next fixture. Replace this paragraph with the real account once the home opener has been played.</p>
-        <p>Next up: UConn comes to Nickerson Field on October 11.</p>
-      </article>
-
       <article class="post" id="post-growth">
         <div class="cat">Community</div>
-        <h2>Nearly 40 new members joined the club this fall</h2>
-        <div class="date">Oct 2, 2025</div>
+        <h2>Nearly 40 new members joined the club in fall 2024</h2>
+        <div class="date">Oct 23, 2024</div>
         <p>BU Today featured the club's growth after Team USA's bronze medal finish at the 2024 Paris Olympics put rugby in front of a much wider audience. Interest showed up immediately: about 40 new members joined in a single fall, roughly triple a typical year.</p>
         <p>The club didn't respond by raising the bar for who could join. It leaned harder into the one-on-one mentorship system that's always defined the program.</p>
       </article>
@@ -213,7 +212,7 @@
           <span class="rugby">RUGBY</span>
           <img src="images/brand/logo.png" class="logo-mark" alt="">
         </a>
-        <p>A member of Rugby Northeast (USA Rugby), competing in the D1 Northeast Women's Collegiate Rugby Conference. Open to all students, all year round.</p>
+        <p>A member of Rugby Northeast (USA Rugby), competing in the D1 Northeast Women's Collegiate Rugby Conference. Established 1998. Open to all students, all year round.</p>
       </div>
       <div class="foot-col">
         <h4>Team</h4>
@@ -232,8 +231,8 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span>&copy; 2026 Boston University Women's Rugby Football Club</span>
-      <span>Nickerson Field, West Campus, Boston, MA</span>
+      <span>&copy; 2026 Boston University Women's Rugby Football Club &middot; Est. 1998</span>
+      <span>Nickerson Field &middot; 285 Babcock St, Boston, MA 02215</span>
     </div>
     <div class="site-credit">Site by Scarlet Alvarez Marte &middot; BU Junior &amp; BUWRFC Forward</div>
   </div>

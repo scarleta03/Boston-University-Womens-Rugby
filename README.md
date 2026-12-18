@@ -20,8 +20,8 @@ A hand-built, six-page static site. No frameworks, no build step, no npm — jus
 
 | Page | What it does |
 |---|---|
-| `index.html` | Hero + tryout flyer, season snapshot, calls to join |
-| `about.html` | Team story, head coach, captains, 2025–26 E-Board |
+| `index.html` | Hero, season-status ticker and tracker, calls to join |
+| `about.html` | Team story, head coach, captains, E-Board |
 | `schedule.html` | Fixtures and results |
 | `gallery.html` | Match photography |
 | `news.html` | Filterable club news and announcements |
@@ -66,7 +66,9 @@ Type is **Anton** for headlines, **Jost** for everything else. Built mobile-firs
 
 ## Making updates
 
-- **New tryout dates** → hero block in `index.html`
+- **New tryout dates / season status** → hero block, ticker, and "Where the season stands" tracker in `index.html`; the same tracker sits at the top of `schedule.html`
+- **New head coach** → replace the TBA card in `about.html` (there's a comment marking it)
+- **Photo credits** → credit photographers by name or handle in captions; the fall 2026 photos (`fall26-*.jpg`) have an unknown photographer, so add a credit to `gallery.html` if they come forward
 - **New article** → copy an existing `<article>` in `news.html`, drop the image in `images/news/`, set `data-category` so the filters pick it up
 - **New photos** → add to `images/gallery/` and reference them in `gallery.html`
 - **E-Board changes** → headshots go in `images/eboard/`, cards live in `about.html`
